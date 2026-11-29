@@ -392,6 +392,27 @@ const cvData = {
       type: "AI · Full Stack · SaaS",
     },
     {
+      title: "Niyeay Live Chat — Multi-Tenant Real-Time Chat Platform",
+      description:
+        "Real-time chat that partner apps embed through company-scoped JWT token exchange — 1:1, group and public channels over Socket.IO with read receipts, typing indicators and presence; voice notes, photos and videos in private S3 with Jimp/FFmpeg thumbnails; OneSignal push in English and Khmer; batched SQL for unread counts and online status; Slack health reports every 5 minutes.",
+      techStack: [
+        "NestJS",
+        "Vue 3",
+        "Socket.IO",
+        "PostgreSQL",
+        "TypeScript",
+        "TypeORM",
+        "Pinia",
+        "Tailwind CSS v4",
+        "AWS S3",
+        "FFmpeg",
+        "OneSignal",
+        "AWS Elastic Beanstalk",
+      ],
+      link: "https://github.com/seyhavorn",
+      type: "Full Stack · Real-Time",
+    },
+    {
       title: "Klocknow ESS — Employee Self-Service Platform",
       description:
         "Employee self-service web app (Angular 18) and modular Laravel 12 API for attendance, leave and overtime, KPIs and payslips — with geofenced GPS + selfie check-ins on Google Maps, state-machine e-form approvals, SAML2 SSO, localized PDF payslips and request-latency telemetry.",
