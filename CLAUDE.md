@@ -24,22 +24,22 @@ All CV content lives in a single file: `src/data/cv.ts`. This is the source of t
 
 ### Component Structure
 
-- `src/pages/PortfolioV2.vue` — active production page (route `/`), assembles `v2/Landing*` components
-- `src/pages/PortfolioV1.vue` — legacy compact CV card (route `/v1`)
-- `src/components/v2/` — nine section components: `LandingNavbar`, `LandingHero`, `LandingAbout`, `LandingServices`, `LandingSkills`, `LandingExperience`, `LandingProjects`, `LandingContact`, `LandingFooter`
-- `src/components/Cv*.vue` — old V1 components
+- `src/pages/PortfolioV3.vue` — the portfolio page (route `/`); owns the light/dark theme state and assembles the section components
+- `src/components/v3/` — `SiteHeader`, `HeroSection`, `WorkSection` (case studies + "More projects" list), `ArchDiagram`, `ExperienceSection`, `CapabilitiesSection`, `ContactSection`, plus shared `SectionHeading`, `Icon`, and helpers `reveal.ts` (scroll-reveal directive), `scroll.ts`, `projectLinks.ts`
+- Projects with `featured: true` in `cv.ts` render as case studies (optional `role`, `facts`, `architecture` layers); the rest render in the compact list. A project link equal to the GitHub profile URL is treated as "On request".
+- Job `achievements` render as bullet highlights in Experience; `personalInfo.availability` / `resumeUrl` toggle the hero badge and "Download CV" button.
 
 ### Routing
 
-Defined in `src/router/index.ts`. Custom scroll behavior: smooth within-app navigation, instant on page refresh, with hash anchor support.
+Defined in `src/router/index.ts`. `/v1`, `/v2`, `/v3` and unknown paths redirect to `/` (hash preserved). Custom scroll behavior: smooth within-app navigation, instant on page refresh, with hash anchor support.
 
 ### Styling
 
-- Dark-first design using CSS custom properties defined in `src/style.css` (background, text, borders, accent colors)
-- Animated gradient blobs are in `App.vue` (root layout)
-- Glassmorphism cards use backdrop blur + semi-transparent backgrounds
-- Tailwind is integrated via `@tailwindcss/vite` plugin (no `tailwind.config.js` needed)
-- Fixed radial gradient background avoids `background-attachment: fixed` to prevent iOS Safari lag
+- Design tokens are CSS custom properties on `.v3` (dark default) and `.v3[data-theme="light"]` in `src/style.css`, exposed to Tailwind via `@theme inline` as `canvas`, `surface`, `surface-2`, `line`, `line-strong`, `ink`, `ink-2`, `ink-3`, `signal` (accent), `signal-soft`, `on-signal`. Change the accent by editing `--v3-signal` / `--v3-signal-soft`.
+- Shared component classes: `v3-btn`, `v3-icon-btn`, `v3-tag`, `v3-label`, `v3-grid`.
+- Fonts: Geist and Geist Mono (Google Fonts, loaded in `index.html`).
+- Motion respects `prefers-reduced-motion`.
+- Tailwind is integrated via `@tailwindcss/vite` plugin (no `tailwind.config.js` needed). If new component files don't get styled in a long-running dev server, restart it.
 
 ### Vite Config Note
 

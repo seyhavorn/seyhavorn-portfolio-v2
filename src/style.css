@@ -6,109 +6,156 @@
     scroll-padding-top: 80px;
   }
 
-  :root {
-    --bg: #030712;
-    --bg-card: rgba(17, 24, 39, 0.5);
-    --text-primary: #f8fafc;
-    --text-secondary: #cbd5e1;
-    --text-tertiary: #94a3b8;
-    --border: rgba(148, 163, 184, 0.15);
-    --border-light: rgba(148, 163, 184, 0.08);
-    
-    --accent: #2dd4bf;
-    --accent-dark: #0f766e;
-    --accent-gradient: linear-gradient(135deg, #2dd4bf, #3b82f6, #a855f7);
-    --accent-soft: rgba(45, 212, 191, 0.1);
-    --accent-glow: rgba(45, 212, 191, 0.4);
-  }
-
   body {
-    @apply font-sans antialiased text-[var(--text-primary)] relative min-h-screen overflow-x-hidden selection:bg-teal-500/30 selection:text-white;
-    background-color: var(--bg);
-    background-image: radial-gradient(circle at 50% 0%, rgba(30, 58, 138, 0.15) 0%, transparent 50%),
-                      radial-gradient(circle at 80% 80%, rgba(88, 28, 135, 0.15) 0%, transparent 50%);
-    /* background-attachment: fixed causes extreme lag on iOS Safari */
-    background-attachment: scroll;
-    line-height: 1.6;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #0b0c0e; /* matches the dark theme before Vue mounts */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
-@layer utilities {
-  .text-gradient {
-    background: var(--accent-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  
-  .glass-card {
-    @apply bg-[var(--bg-card)] backdrop-blur-xl border border-[var(--border)] rounded-2xl shadow-2xl transition-all duration-500 relative overflow-hidden;
+/* ════════════════════════════════════════════════════════════════════
+   v3 design system — scoped to `.v3` so v1/v2 are untouched.
+   Tokens are runtime CSS vars; `@theme inline` exposes them as
+   Tailwind colors (bg-canvas, text-ink-2, border-line, text-signal …).
+   ════════════════════════════════════════════════════════════════════ */
+@theme inline {
+  --color-canvas: var(--v3-bg);
+  --color-surface: var(--v3-surface);
+  --color-surface-2: var(--v3-surface-2);
+  --color-line: var(--v3-line);
+  --color-line-strong: var(--v3-line-strong);
+  --color-ink: var(--v3-ink);
+  --color-ink-2: var(--v3-ink-2);
+  --color-ink-3: var(--v3-ink-3);
+  --color-signal: var(--v3-signal);
+  --color-signal-soft: var(--v3-signal-soft);
+  --color-on-signal: var(--v3-on-signal);
+}
+
+@theme {
+  --font-geist: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.v3 {
+  --v3-bg: #0b0c0e;
+  --v3-surface: #111316;
+  --v3-surface-2: #171a1e;
+  --v3-line: #22262b;
+  --v3-line-strong: #31363d;
+  --v3-ink: #ededee;
+  --v3-ink-2: #a5a9b0;
+  --v3-ink-3: #7c818a;
+  --v3-signal: #4d8dff;
+  --v3-signal-soft: rgba(77, 141, 255, 0.14);
+  --v3-on-signal: #0b0c0e;
+  --v3-grid: rgba(255, 255, 255, 0.035);
+
+  color-scheme: dark;
+  min-height: 100vh;
+  background-color: var(--v3-bg);
+  color: var(--v3-ink);
+  font-family: var(--font-geist);
+  line-height: 1.5;
+}
+
+.v3[data-theme="light"] {
+  --v3-bg: #f7f6f3;
+  --v3-surface: #ffffff;
+  --v3-surface-2: #efede8;
+  --v3-line: #e2dfd8;
+  --v3-line-strong: #cfcbc2;
+  --v3-ink: #141414;
+  --v3-ink-2: #4a4a4a;
+  --v3-ink-3: #6b6b6b;
+  --v3-signal: #1f5fe0;
+  --v3-signal-soft: rgba(31, 95, 224, 0.08);
+  --v3-on-signal: #ffffff;
+  --v3-grid: rgba(0, 0, 0, 0.045);
+  color-scheme: light;
+}
+
+/* Keep overscroll area matching the active v3 theme */
+body[data-v3-theme="dark"] { background: #0b0c0e; }
+body[data-v3-theme="light"] { background: #f7f6f3; }
+
+.v3 ::selection { background: color-mix(in oklab, var(--v3-signal) 35%, transparent); color: var(--v3-ink); }
+.v3 :focus-visible { outline: 2px solid var(--v3-signal); outline-offset: 2px; border-radius: 6px; }
+
+@layer components {
+  .v3-label {
+    font-family: var(--font-geist-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--v3-ink-3);
   }
 
-  /* Reduce backdrop-blur on mobile for better performance */
-  @media (max-width: 768px) {
-    .glass-card {
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
+  .v3-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding: 0 1.1rem;
+    border-radius: 0.5rem;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, filter 0.2s;
   }
-  
-  .glass-card::before {
-    content: '';
-    @apply absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 transition-opacity duration-500 pointer-events-none;
+  .v3-btn--primary { background: var(--v3-signal); color: var(--v3-on-signal); }
+  .v3-btn--primary:hover { filter: brightness(1.08); }
+  .v3-btn--ghost { border: 1px solid var(--v3-line-strong); color: var(--v3-ink); }
+  .v3-btn--ghost:hover { background: var(--v3-surface-2); }
+
+  .v3-icon-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--v3-line);
+    color: var(--v3-ink-2);
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+  }
+  .v3-icon-btn:hover { color: var(--v3-ink); border-color: var(--v3-line-strong); background: var(--v3-surface-2); }
+
+  .v3-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--v3-line);
+    border-radius: 6px;
+    background: var(--v3-surface);
+    font-family: var(--font-geist-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--v3-ink-2);
+  }
+  .v3-tag--strong {
+    border-color: color-mix(in oklab, var(--v3-signal) 45%, transparent);
+    color: var(--v3-ink);
   }
 
-  .glass-card:hover::before {
-    @apply opacity-100;
-  }
-
-  .glass-card:hover {
-    @apply border-teal-500/40 shadow-[0_0_30px_rgba(45,212,191,0.15)] -translate-y-1;
-  }
-
-  .blob {
-    @apply absolute rounded-full opacity-30 pointer-events-none;
-    filter: blur(80px);
-    animation: blob-float 20s infinite alternate ease-in-out;
-    will-change: transform;
-    transform: translateZ(0);
-    backface-visibility: hidden;
-  }
-
-  /* Reduce blob effects on mobile */
-  @media (max-width: 768px) {
-    .blob {
-      filter: blur(50px);
-      opacity: 0.15;
-      animation-duration: 30s;
-    }
+  .v3-grid {
+    background-image:
+      linear-gradient(var(--v3-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--v3-grid) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
 }
 
-@keyframes blob-float {
-  0% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -50px) scale(1.1); }
-  66% { transform: translate(-20px, 20px) scale(0.9); }
-  100% { transform: translate(0, 0) scale(1); }
-}
+/* Scroll reveal (see src/components/v3/reveal.ts) */
+.v3 .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.v3 .reveal.is-visible { opacity: 1; transform: none; }
 
-@keyframes gradient-x {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
+.v3-ping { animation: v3-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes v3-ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
 
-.animate-gradient-x {
-  background-size: 200% auto;
-  animation: gradient-x 4s linear infinite;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .v3 .reveal { opacity: 1; transform: none; transition: none; }
+  .v3-ping { animation: none; }
 }
-
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 8s linear infinite;
-}
-

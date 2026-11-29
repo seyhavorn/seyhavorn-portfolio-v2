@@ -10,14 +10,14 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      name: 'portfolio-v2',
-      component: () => import('../pages/PortfolioV2.vue'),
+      name: 'portfolio',
+      component: () => import('../pages/PortfolioV3.vue'),
     },
-    {
-      path: '/v1',
-      name: 'portfolio-v1',
-      component: () => import('../pages/PortfolioV1.vue'),
-    },
+    // Old design URLs and unknown paths all land on the current portfolio (hash preserved).
+    { path: '/v1', redirect: (to) => ({ path: '/', hash: to.hash }) },
+    { path: '/v2', redirect: (to) => ({ path: '/', hash: to.hash }) },
+    { path: '/v3', redirect: (to) => ({ path: '/', hash: to.hash }) },
+    { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
   scrollBehavior(to, _from, savedPosition) {
     // Restore saved position on back/forward navigation
