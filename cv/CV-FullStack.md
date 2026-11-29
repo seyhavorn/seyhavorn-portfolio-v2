@@ -31,10 +31,12 @@ Full stack engineer with 4 yrs 7 mos of experience building complete web applica
 - **Frontend:** Vue 3, Pinia, Angular (8–18), NgRx, TypeScript, Vite, Tailwind CSS, Bootstrap, PrimeNG, Angular Material, Vuetify, apps that work offline (PWA)
 - **Frontend features:** maps (Leaflet, Google Maps), charts (ApexCharts, Chart.js), calendars (FullCalendar), live chat and notifications, PDF and Excel export
 - **Backend:** Java, Spring Boot, Spring Cloud, Spring AI, PHP, Laravel, Node.js, NestJS, REST and GraphQL APIs
-- **Databases:** PostgreSQL (PostGIS, pgvector), MySQL, Redis, Liquibase, Flyway
-- **Security:** Keycloak, OAuth2, JWT login, user roles and permissions, single sign-on (SAML2), two-factor login and one-time passwords
-- **DevOps:** Docker, Nginx, CI/CD (GitHub Actions, GitLab CI), AWS, Ubuntu Server, Windows Server, Prometheus, Grafana
+- **Databases:** PostgreSQL (including PostGIS for maps and pgvector for AI search), MySQL, Redis, Caffeine, Liquibase, Flyway
+- **Security:** Keycloak, OAuth2, JWT login, user roles and permissions, single sign-on (SAML2), two-factor login and one-time passwords, data encryption
+- **DevOps & cloud:** Docker, Nginx, CI/CD (GitHub Actions, GitLab CI), AWS (EC2, S3, Elastic Beanstalk), Ubuntu Server, Windows Server, SSL certificates
+- **Monitoring & reliability:** Prometheus, Grafana, OpenTelemetry, Resilience4j
 - **AI:** Spring AI, RAG (AI answers from your own documents), Google Gemini, OpenAI, Claude, Ollama
+- **Testing:** JUnit, MockMvc
 - **Languages in apps:** English and Khmer (including Khmer numbers and dates)
 
 ---
@@ -44,7 +46,8 @@ Full stack engineer with 4 yrs 7 mos of experience building complete web applica
 ### Senior Software Engineer — BRONX Technology Co., Ltd.
 *Aug 2025 – Present (1 yr 4 mos) · Phnom Penh, Cambodia*
 
-- Lead a team of two mid-level engineers: plan sprints, run daily stand-ups, review code and make technical decisions; meet clients to gather requirements and estimate work.
+- Lead a team of two mid-level engineers: plan sprints, run daily stand-ups, review code and make technical decisions.
+- Meet clients to gather requirements, write technical proposals and estimate time and effort.
 - Built **NIYEAY AI** from backend to frontend: an AI assistant that answers from each company's own documents (Java 22, Spring AI), with a Vue 3 admin site that shows answers word by word as they are written, uploads files with live progress, and switches between English, Khmer and Chinese.
 - Designed **NIYEAY HR**, an HR system used by many companies: a Spring Boot 4 backend with a Vue 3 admin site that includes an org chart, a shift calendar, and clock-in with a selfie and GPS location on a map.
 - Developed the **UYFC membership API** (Laravel 12) for Bakong KHQR payments and member cards, used by a Vue 3 support-ticket site and Angular admin sites for headquarters and branches.
@@ -63,12 +66,12 @@ Full stack engineer with 4 yrs 7 mos of experience building complete web applica
 
 - Built Angular admin sites with Laravel backends for **UYFC HQ** and **Visakha FC**: members, member-card requests, events, charts and PDF/Excel reports.
 - Developed **CQH**, a crop-protection app in English and Khmer (Laravel + Vue 3) that works offline for farmers in the field.
-- Built APIs in Laravel and NestJS for web and mobile apps, with PostgreSQL databases.
+- Built backend features and APIs in Laravel (PHP) and NestJS (Node.js) for web and mobile apps, with PostgreSQL databases.
 
 ### Software Engineer Intern — BRONX Technology Co., Ltd.
 *May 2022 – Jul 2022 (3 mos)*
 
-- Built web features in a live Laravel system with Bootstrap, jQuery and PostgreSQL.
+- Built and maintained features in a live Laravel / PHP system with Bootstrap, jQuery and PostgreSQL.
 
 ---
 
@@ -80,7 +83,7 @@ Full stack engineer with 4 yrs 7 mos of experience building complete web applica
 
 - 12 Spring Boot services that deliver weather forecasts, warnings for floods, drought, cyclones and pests, and crop advice to farmers in 4 provinces.
 - English/Khmer Vue 3 website with interactive maps, widgets other sites can embed, read-aloud text for accessibility, and weather bulletins that can be saved as PDF.
-- One login across all services with Keycloak, faster responses with Redis caching, Telegram alerts through RabbitMQ, and monitoring with Prometheus and Grafana.
+- One login across all services with Keycloak; faster responses with Redis and Caffeine caching; map data with PostGIS; Telegram alerts sent through RabbitMQ.
 
 ### NIYEAY AI — AI Assistant for Company Knowledge and HR
 *Full Stack · AI — Role: Full-Stack & AI Engineer*
@@ -94,9 +97,9 @@ Full stack engineer with 4 yrs 7 mos of experience building complete web applica
 *Full Stack · Platform*
 **Stack:** Java 22 · Spring Boot 3.5 · PostgreSQL 17 · Flyway · Docker · Nginx · Directus 11 · Vue 3 · TypeScript · Pinia · Tailwind CSS · vue-i18n
 
-- One API call creates a full client website — database, server container and web address — and undoes everything if a step fails; sites can also be copied and monitored.
+- One API call creates a complete website for a new client: database, setup scripts, server settings, container and web address. If any step fails, everything is undone.
 - Vue 3 admin site with user roles and secure login; each client website has 18 ready-made page sections, on-page editing, brand colors set from the CMS, and English/Khmer support.
-- Each client site runs in its own container; hosted on AWS EC2 with free SSL certificates (Let's Encrypt).
+- Each client site runs in its own container; runs on AWS EC2 with free SSL certificates (Let's Encrypt) and automatic backups.
 
 ### Klocknow ESS — Employee Self-Service App
 *Frontend · HR*

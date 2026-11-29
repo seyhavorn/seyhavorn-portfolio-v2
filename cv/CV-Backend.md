@@ -35,6 +35,7 @@ Backend engineer with 4 yrs 7 mos of experience building software with Java (Spr
 - **Monitoring & reliability:** Prometheus, Grafana, OpenTelemetry, Resilience4j
 - **AI:** Spring AI, RAG (AI answers from your own documents), Google Gemini, OpenAI, Claude, Ollama
 - **Testing:** JUnit, MockMvc
+- **Languages in apps:** English and Khmer (including Khmer numbers and dates)
 - **Frontend (basic):** Vue 3, Angular, TypeScript
 
 ---
@@ -62,14 +63,14 @@ Backend engineer with 4 yrs 7 mos of experience building software with Java (Spr
 ### Junior Software Engineer — BRONX Technology Co., Ltd.
 *Aug 2022 – Feb 2024 (1 yr 7 mos)*
 
-- Built backend features in Laravel (PHP) and NestJS (Node.js), and APIs used by web and mobile apps.
+- Built backend features and APIs in Laravel (PHP) and NestJS (Node.js) for web and mobile apps, with PostgreSQL databases.
 - Designed PostgreSQL databases and made slow queries faster for membership, member-card and reporting systems (UYFC, Visakha FC).
 - Built the Laravel backend of **CQH**, a crop-protection app in English and Khmer, including 32 admin screens with user roles.
 
 ### Software Engineer Intern — BRONX Technology Co., Ltd.
 *May 2022 – Jul 2022 (3 mos)*
 
-- Built and maintained features in a live Laravel / PHP system and created PostgreSQL tables for internal tools.
+- Built and maintained features in a live Laravel / PHP system with Bootstrap, jQuery and PostgreSQL.
 
 ---
 
