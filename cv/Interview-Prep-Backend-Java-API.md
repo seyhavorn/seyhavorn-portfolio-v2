@@ -17,14 +17,38 @@ Based on the job post:
 
 ## Part 1 — Opening questions
 
-### Q1. Tell me about yourself.
-> I'm a backend developer with **4 years and 7 months** of experience at BRONX Technology, from intern to senior. I mainly build backend systems with **Java and Spring Boot**, and also Laravel and NestJS.
+### Q1. Tell me about yourself. (about 90 seconds)
+
+> Thank you. My name is **Vorn Seyha**. I'm a backend developer with **4 years and 7 months** of experience at BRONX Technology, where I grew from intern to **Senior Software Engineer**. Today I lead a team of **two mid-level engineers**.
 >
-> Most of my work is **APIs used by other systems**. For example, in the UYFC membership platform, **partner apps connect to our API with their own client ID and secret**, and we integrate with **Bakong KHQR** for payments. I also built an **SMS gateway** that connects several SMS providers behind one API.
+> I mainly build backend systems with **Java and Spring Boot**. My biggest project is **CAS, the Cambodia Agrometeorological Service**. It's live at **cas.appchamka.com**, and you're welcome to have a look. It sends **weather forecasts, warnings for floods, drought and pests, and crop advice** to farmers in 4 provinces. The backend is **12 Spring Boot microservices** with Spring Cloud, Keycloak, PostgreSQL with PostGIS, and RabbitMQ. I also set up its **Ubuntu servers from scratch**, with Docker, Nginx and monitoring.
+>
+> A big part of my work is **APIs used by other systems**. In the UYFC membership platform, **partner apps connect to our API with their own client ID and secret**, and we integrate **Bakong KHQR** for payments. I also built an **SMS gateway** that connects several SMS providers behind one API.
 >
 > I enjoy **database design**. In our HR system I split large attendance tables by month so queries stay fast as data grows.
 >
-> Today I lead a team of **two mid-level engineers**: I write the technical design, review code and handle releases. I'm applying because this role is exactly what I like doing: **backend APIs, partner integration and database design**.
+> Besides coding, I write the **technical design and specifications**, review code and handle releases. I'm applying because this role is exactly what I like doing: **backend APIs, partner integration and database design**.
+
+#### Version 2: short introduction (about 60 seconds)
+
+Use this when time is short, or when they say *"Briefly introduce yourself."*
+
+> Hello, my name is **Vorn Seyha**. I'm a **Senior Software Engineer at BRONX Technology** with **4 years and 7 months** of experience in backend development. I currently lead a team of **two engineers**.
+>
+> My main stack is **Java and Spring Boot**: Spring Cloud for microservices, Spring Security with **Keycloak, OAuth2 and JWT**, and Spring Data JPA. I also work with **PHP Laravel and Node.js NestJS**.
+>
+> For databases, I use **PostgreSQL and MySQL**, with **Redis** for caching, **Liquibase and Flyway** for database changes, and **RabbitMQ** for messaging.
+>
+> For DevOps, I work with **Docker, Nginx, AWS**, CI/CD pipelines on **GitHub Actions and GitLab CI**, and monitoring with **Prometheus and Grafana** on Ubuntu and Windows servers. I test with **JUnit and MockMvc**.
+>
+> I'm excited about this role because it matches my strengths: **building REST APIs, integrating with third-party systems, and designing databases**.
+
+#### Tips for mentioning the CAS website
+
+- Say the address slowly: **"C-A-S dot app-chamka dot com"**.
+- If it's a video call, offer to share your screen: *"If it helps, I can share my screen and show the website for one minute."* Show the public site (forecast map, warnings) and say which parts the backend services power. Don't open admin pages or show any data that isn't public.
+- Open the site the day before and again just before the interview to make sure it loads.
+- If they ask what *you* built, be precise: the backend services, Keycloak login across services, caching, Telegram alerts through RabbitMQ, and the server setup and monitoring.
 
 ### Q2. Why do you want to leave your current job?
 > I've learned a lot at BRONX and I'm grateful. I'm looking for a place where I can **go deeper into backend and integration work** at a larger scale, with **more partners, more data and more users**. I also want to work with **enterprise systems like Oracle and SOAP**, which are common in banking and finance.

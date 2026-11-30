@@ -84,10 +84,85 @@ Banks ask this to check for **conflicts of interest**, and they verify it later 
 - [ ] Open and ready (but closed during the call unless asked): IntelliJ with a small Spring Boot project, a SQL editor, your CV PDF.
 - [ ] Join **5 minutes early**. If the call drops, rejoin immediately and say *"Sorry, my connection dropped."*
 
+### A2. First-meet script (say it out loud 3 times before the day)
+
+Speak **slowly and clearly**. Pause after each sentence. If they speak Khmer, answer in Khmer. For technical terms, English is fine.
+
+#### 1. Joining the call (first 30 seconds)
+Join 5 minutes early with **camera on and microphone muted**. When they join, unmute and smile.
+
+> **EN:** Good morning / Good afternoon, everyone. Thank you for inviting me today. Can you hear me and see me clearly?
+>
+> **KH:** ជម្រាបសួរ បងៗទាំងអស់គ្នា។ អរគុណច្រើនបាទ ដែលបានផ្តល់ឱកាសឱ្យខ្ញុំចូលរួមសម្ភាសន៍ថ្ងៃនេះ។ បងៗស្តាប់ឮ និងឃើញខ្ញុំច្បាស់ទេបាទ?
+
+**If they ask "How are you?"**
+> I'm doing well, thank you, and a little excited for today. How about you?
+
+**When they introduce themselves**, write down their **names and roles**, and use a name once later (e.g. *"That's a great question, Bong Dara."*).
+
+#### 2. "Please introduce yourself." (about 90 seconds)
+
+> **EN:**
+> Thank you. My name is **Vorn Seyha**. I'm a backend developer with **4 years and 7 months** of experience, and I currently work as a **Senior Software Engineer at BRONX Technology**, where I lead a team of **two mid-level engineers**.
+>
+> I mainly work with **Java and Spring Boot**. My biggest project is **CAS**, a government weather and farming-advice platform built as **12 Spring Boot microservices** with Spring Cloud, Keycloak and RabbitMQ. I also set up its Ubuntu servers from scratch, with Docker and monitoring.
+>
+> A big part of my work is **APIs for other systems**. In the UYFC membership platform, **partner apps connect to our API with their own client ID and secret**, and we integrate **Bakong KHQR** for payments. I've also integrated SMS providers, Telegram and Firebase.
+>
+> I enjoy **database design**. For example, in our HR system I split large attendance tables by month so queries stay fast as the data grows.
+>
+> Besides coding, I meet clients, write **technical designs and specifications**, review code and manage releases.
+>
+> I applied to Wing because I want to use this experience on a **payment platform that millions of people in Cambodia use every day**, where reliability and security really matter.
+
+> **KH (if HR asks in Khmer):**
+> ខ្ញុំបាទឈ្មោះ **វន សីហា**។ ខ្ញុំជា Backend Developer មានបទពិសោធន៍ **៤ឆ្នាំ ៧ខែ**។ បច្ចុប្បន្នខ្ញុំធ្វើការជា **Senior Software Engineer** នៅក្រុមហ៊ុន BRONX Technology ហើយដឹកនាំក្រុមវិស្វករ ២នាក់។
+> ខ្ញុំប្រើ **Java និង Spring Boot** ជាចម្បង។ គម្រោងធំជាងគេរបស់ខ្ញុំគឺ **CAS** ដែលជាប្រព័ន្ធរបស់រដ្ឋាភិបាល មាន **Microservices ចំនួន ១២**។ ខ្ញុំក៏បានបង្កើត **API សម្រាប់ដៃគូ** និងភ្ជាប់ប្រព័ន្ធទូទាត់ **Bakong KHQR** ផងដែរ។
+> ខ្ញុំចង់ចូលរួមជាមួយ Wing ដើម្បីយកបទពិសោធន៍នេះ មកអភិវឌ្ឍប្រព័ន្ធទូទាត់ ដែលប្រជាជនកម្ពុជារាប់លាននាក់ប្រើប្រាស់ជារៀងរាល់ថ្ងៃ។
+
+#### 3. "Tell me about a project you're proud of." (about 2 minutes)
+
+**Main story: CAS (microservices + DevOps)**
+> **The project:** CAS is a government platform that sends **weather forecasts, warnings for floods, drought and pests, and crop advice** to farmers in 4 provinces. It's live at cas.appchamka.com.
+>
+> **My part:** I worked on the backend: **12 Spring Boot services**, split by domain (forecasts, warnings, advisories and supporting services), connected with **Spring Cloud**. **Keycloak** gives one login across all services. Map data is stored in **PostgreSQL with PostGIS**, we cache with **Redis and Caffeine**, and alerts go to Telegram through **RabbitMQ**.
+>
+> **The challenge:** we had to deploy it **from scratch** on Ubuntu servers. I set up Docker for every service, Nginx, the domain and SSL, and monitoring with **Prometheus and Grafana**, so we can see problems before users do.
+>
+> **What I learned:** microservices give flexibility, but they need good monitoring and clear service boundaries. That's why, for our later HR system, I chose a **modular monolith**: simpler to run for a small team.
+
+**Backup story: UYFC partner API (if they focus on integration)**
+> Partner apps connect with **their own client ID and secret** and have **request limits**, so one partner can't slow down others. Payments go through **Bakong KHQR**. Files can go to **AWS S3 or ByteDC** by changing one setting, and releases run on **AWS Elastic Beanstalk with no downtime**. For the support tickets, I made Telegram alerts reliable with an **outbox, retries and a circuit breaker**.
+
+#### 4. Phrases to use during the interview
+| Situation | Say |
+|---|---|
+| Need a moment | "That's a good question. Let me think for a moment." |
+| Question not clear | "Just to make sure I understand, do you mean…?" |
+| Don't know the exact answer | "I haven't used that exactly, but I would approach it like this…" |
+| Asked about Oracle / SOAP | "Not in production yet. My projects used PostgreSQL and REST, but the core skills are the same, and I've already practised Spring Web Services and Oracle." |
+| Connection problem | "Sorry, I think my connection dropped. Could you repeat the last part, please?" |
+| Finished an answer | "…Does that answer your question, or should I go deeper on any part?" |
+
+#### 5. Closing (last 3–5 minutes)
+
+**When they ask "Do you have any questions for us?"**
+> Yes, thank you. I have two questions.
+> 1. What systems would I work on first: wallet, partner APIs or internal systems?
+> 2. Do your partner integrations use more **REST or SOAP**, and what does success look like for this role in the first 3 months?
+
+**Final words:**
+> **EN:** Thank you very much for your time today. I really enjoyed the conversation and learning more about the team. I'm very interested in this role, and I believe my experience in **Spring Boot, partner APIs and payment integration** can help the team. I look forward to hearing from you.
+>
+> **KH:** អរគុណច្រើនបាទ សម្រាប់ពេលវេលាថ្ងៃនេះ។ ខ្ញុំពិតជាចាប់អារម្មណ៍លើតំណែងនេះណាស់ ហើយជឿជាក់ថាបទពិសោធន៍របស់ខ្ញុំ អាចជួយក្រុមការងារបាន។ ខ្ញុំរង់ចាំដំណឹងពីបងៗបាទ។
+
+Wait for them to end the meeting. **Don't leave first.** Smile and say *"Have a good day."*
+
+---
+
 ### B. HR part (about 15–20 minutes)
 
-**1. Tell me about yourself.** Use the 60-second intro from the main prep file, ending with:
-> …and that's why I applied to Wing: I want to build **APIs and integrations for a payment platform used by millions of people** in Cambodia.
+**1. Tell me about yourself.** Use the **First-meet script** (section A2, part 2) above.
 
 **2. Why Wing?**
 > Wing is one of the **leaders in digital payments** in Cambodia, and its services are used every day by many people. I've already built **payment integration (Bakong KHQR)** and **APIs for partners**, so I want to bring that experience to a bigger platform where reliability and security really matter. I also want to learn from an **experienced banking technology team**.

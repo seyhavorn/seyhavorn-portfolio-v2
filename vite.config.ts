@@ -9,6 +9,7 @@ export default defineConfig({
     tailwindcss(),
   ],
   server: {
+    port: 4004,
     allowedHosts: [
       'longanamous-groundably-yair.ngrok-free.dev'
     ]
