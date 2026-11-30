@@ -413,6 +413,27 @@ const cvData = {
       type: "Full Stack · Real-Time",
     },
     {
+      title: "SERC Legal Library System — Digital Legal Repository",
+      description:
+        "Legal library for the Securities and Exchange Regulator of Cambodia: a modular Laravel 13 API (6 domain modules), a bilingual Khmer/English Vue 3 admin dashboard and a public research portal — publishing laws, decrees and Prakas with versioned PDFs served through signed temporary URLs, configurable document-code numbering, JWT with email OTP, audit logs, Firebase push and mobile deep links.",
+      techStack: [
+        "Laravel 13",
+        "PHP 8.4",
+        "Vue 3",
+        "TypeScript",
+        "MySQL 8",
+        "JWT + OTP",
+        "Spatie Permission",
+        "Pinia",
+        "Tailwind CSS",
+        "Chart.js",
+        "Firebase FCM",
+        "Docker Compose",
+      ],
+      link: "https://github.com/seyhavorn",
+      type: "Full Stack · GovTech",
+    },
+    {
       title: "Klocknow ESS — Employee Self-Service Platform",
       description:
         "Employee self-service web app (Angular 18) and modular Laravel 12 API for attendance, leave and overtime, KPIs and payslips — with geofenced GPS + selfie check-ins on Google Maps, state-machine e-form approvals, SAML2 SSO, localized PDF payslips and request-latency telemetry.",
