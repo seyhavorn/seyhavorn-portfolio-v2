@@ -418,7 +418,7 @@ const cvData = {
     {
       title: "SERC Legal Library System — Digital Legal Repository",
       description:
-        "Legal library for the Securities and Exchange Regulator of Cambodia: a modular Laravel 13 API (6 domain modules), a bilingual Khmer/English Vue 3 admin dashboard and a public research portal — publishing laws, decrees and Prakas with versioned PDFs served through signed temporary URLs, configurable document-code numbering, JWT with email OTP, audit logs, Firebase push and mobile deep links.",
+        "Legal library for the Securities and Exchange Regulator of Cambodia: a modular Laravel 13 API (6 domain modules), a bilingual Khmer/English Vue 3 admin dashboard and a public research portal — publishing laws, decrees and Prakas with versioned PDFs served through signed temporary URLs, configurable document-code numbering, JWT with email OTP, audit logs, Firebase push and mobile deep links. Deployed on Ubuntu servers with Docker Compose: PHP-FPM, Nginx reverse proxy, MySQL 8, and queue and scheduler workers.",
       techStack: [
         "Laravel 13",
         "PHP 8.4",
@@ -432,6 +432,8 @@ const cvData = {
         "Chart.js",
         "Firebase FCM",
         "Docker Compose",
+        "Nginx",
+        "Ubuntu",
       ],
       link: "https://github.com/seyhavorn",
       type: "Full Stack · GovTech",
