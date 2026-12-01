@@ -31,8 +31,8 @@ Banks ask this to check for **conflicts of interest**, and they verify it later 
    > **KH:** មុននឹងប្រាប់ ខ្ញុំសូមដឹងពីចន្លោះប្រាក់ខែ ដែល Wing បានកំណត់សម្រាប់តំណែងនេះបានទេ បាទ?
    > **EN:** Before I answer, may I know the salary range Wing has for this position?
 2. If they insist, **give a range**, not one number. The **bottom of your range** should be a number you are happy with.
-   > **KH:** ផ្អែកលើបទពិសោធន៍ ៤ឆ្នាំ ៧ខែ ផ្នែក Backend Java និងការដឹកនាំក្រុម ខ្ញុំរំពឹងប្រាក់ខែប្រហែល **$____ ដល់ $____ (Gross)** ក្នុងមួយខែ។ ប៉ុន្តែខ្ញុំអាចពិភាក្សាបាន អាស្រ័យលើអត្ថប្រយោជន៍សរុប។
-   > **EN:** Based on my 4 years 7 months in Java backend and leading a team, I'm expecting around **$____ to $____ gross per month**. I'm open to discuss depending on the full benefits package.
+   > **KH:** ផ្អែកលើបទពិសោធន៍ ៤ឆ្នាំ ៨ខែ ផ្នែក Backend Java និងការដឹកនាំក្រុម ខ្ញុំរំពឹងប្រាក់ខែប្រហែល **$____ ដល់ $____ (Gross)** ក្នុងមួយខែ។ ប៉ុន្តែខ្ញុំអាចពិភាក្សាបាន អាស្រ័យលើអត្ថប្រយោជន៍សរុប។
+   > **EN:** Based on my 4 years 8 months in Java backend and leading a team, I'm expecting around **$____ to $____ gross per month**. I'm open to discuss depending on the full benefits package.
 3. **Always say Gross or Net.** In Cambodia, gross salary is reduced by **salary tax (up to 20%)** and NSSF. Ask: *"Is this range gross or net?"*
 
 **How to choose your numbers**
@@ -103,7 +103,7 @@ Join 5 minutes early with **camera on and microphone muted**. When they join, un
 #### 2. "Please introduce yourself." (about 90 seconds)
 
 > **EN:**
-> Thank you. My name is **Vorn Seyha**. I'm a backend developer with **4 years and 7 months** of experience, and I currently work as a **Senior Software Engineer at BRONX Technology**, where I lead a team of **two mid-level engineers**.
+> Thank you. My name is **Vorn Seyha**. I'm a backend developer with **4 years and 8 months** of experience, and I currently work as a **Senior Software Engineer at BRONX Technology**, where I lead a team of **two mid-level engineers**.
 >
 > I mainly work with **Java and Spring Boot**. My biggest project is **CAS**, a government weather and farming-advice platform built as **12 Spring Boot microservices** with Spring Cloud, Keycloak and RabbitMQ. I also set up its Ubuntu servers from scratch, with Docker and monitoring.
 >
@@ -116,7 +116,7 @@ Join 5 minutes early with **camera on and microphone muted**. When they join, un
 > I applied to Wing because I want to use this experience on a **payment platform that millions of people in Cambodia use every day**, where reliability and security really matter.
 
 > **KH (if HR asks in Khmer):**
-> ខ្ញុំបាទឈ្មោះ **វន សីហា**។ ខ្ញុំជា Backend Developer មានបទពិសោធន៍ **៤ឆ្នាំ ៧ខែ**។ បច្ចុប្បន្នខ្ញុំធ្វើការជា **Senior Software Engineer** នៅក្រុមហ៊ុន BRONX Technology ហើយដឹកនាំក្រុមវិស្វករ ២នាក់។
+> ខ្ញុំបាទឈ្មោះ **វន សីហា**។ ខ្ញុំជា Backend Developer មានបទពិសោធន៍ **៤ឆ្នាំ ៨ខែ**។ បច្ចុប្បន្នខ្ញុំធ្វើការជា **Senior Software Engineer** នៅក្រុមហ៊ុន BRONX Technology ហើយដឹកនាំក្រុមវិស្វករ ២នាក់។
 > ខ្ញុំប្រើ **Java និង Spring Boot** ជាចម្បង។ គម្រោងធំជាងគេរបស់ខ្ញុំគឺ **CAS** ដែលជាប្រព័ន្ធរបស់រដ្ឋាភិបាល មាន **Microservices ចំនួន ១២**។ ខ្ញុំក៏បានបង្កើត **API សម្រាប់ដៃគូ** និងភ្ជាប់ប្រព័ន្ធទូទាត់ **Bakong KHQR** ផងដែរ។
 > ខ្ញុំចង់ចូលរួមជាមួយ Wing ដើម្បីយកបទពិសោធន៍នេះ មកអភិវឌ្ឍប្រព័ន្ធទូទាត់ ដែលប្រជាជនកម្ពុជារាប់លាននាក់ប្រើប្រាស់ជារៀងរាល់ថ្ងៃ។
 

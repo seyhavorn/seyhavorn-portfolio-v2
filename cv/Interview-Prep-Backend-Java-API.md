@@ -19,7 +19,7 @@ Based on the job post:
 
 ### Q1. Tell me about yourself. (about 90 seconds)
 
-> Thank you. My name is **Vorn Seyha**. I'm a backend developer with **4 years and 7 months** of experience at BRONX Technology, where I grew from intern to **Senior Software Engineer**. Today I lead a team of **two mid-level engineers**.
+> Thank you. My name is **Vorn Seyha**. I'm a backend developer with **4 years and 8 months** of experience at BRONX Technology, where I grew from intern to **Senior Software Engineer**. Today I lead a team of **two mid-level engineers**.
 >
 > I mainly build backend systems with **Java and Spring Boot**. My biggest project is **CAS, the Cambodia Agrometeorological Service**. It's live at **cas.appchamka.com**, and you're welcome to have a look. It sends **weather forecasts, warnings for floods, drought and pests, and crop advice** to farmers in 4 provinces. The backend is **12 Spring Boot microservices** with Spring Cloud, Keycloak, PostgreSQL with PostGIS, and RabbitMQ. I also set up its **Ubuntu servers from scratch**, with Docker, Nginx and monitoring.
 >
@@ -33,7 +33,7 @@ Based on the job post:
 
 Use this when time is short, or when they say *"Briefly introduce yourself."*
 
-> Hello, my name is **Vorn Seyha**. I'm a **Senior Software Engineer at BRONX Technology** with **4 years and 7 months** of experience in backend development. I currently lead a team of **two engineers**.
+> Hello, my name is **Vorn Seyha**. I'm a **Senior Software Engineer at BRONX Technology** with **4 years and 8 months** of experience in backend development. I currently lead a team of **two engineers**.
 >
 > My main stack is **Java and Spring Boot**: Spring Cloud for microservices, Spring Security with **Keycloak, OAuth2 and JWT**, and Spring Data JPA. I also work with **PHP Laravel and Node.js NestJS**.
 >

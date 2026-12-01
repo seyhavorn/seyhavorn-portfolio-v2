@@ -8,7 +8,7 @@ Confirm before sending (these differ between your old CV and the portfolio):
   • Java version — used Java 22 (your earlier instruction). Your old CV says Java 21.
   • Certifications — not included (not on your CV). If you hold AWS CP / Spring Professional / Docker DCA, add a "Certifications" section; if not, remove them from the portfolio.
   • Klocknow ESS — your notes say you *contributed* to the Laravel backend; the bullet below claims only the Angular app.
-  • Update "4 yrs 7 mos" each month (May 2022 → today).
+  • Update "4 yrs 8 mos" each month (May 2022 → today).
 -->
 
 # VORN SEYHA
@@ -22,7 +22,7 @@ seyhavorn.info · linkedin.com/in/seyha-vorn · github.com/seyhavorn
 
 ## Summary
 
-Full stack engineer with 4 yrs 7 mos of experience building complete web applications: the backend (Spring Boot, Laravel), the frontend (Vue 3, Angular), and the servers they run on. I have built government platforms, HR and AI products, and English/Khmer web apps that also work offline. I currently lead a team of two mid-level engineers.
+Full stack engineer with 4 yrs 8 mos of experience building complete web applications: the backend (Spring Boot, Laravel), the frontend (Vue 3, Angular), and the servers they run on. I have built government platforms, HR and AI products, and English/Khmer web apps that also work offline. I currently lead a team of two mid-level engineers.
 
 ---
 
@@ -44,7 +44,7 @@ Full stack engineer with 4 yrs 7 mos of experience building complete web applica
 ## Work Experience
 
 ### Senior Software Engineer — BRONX Technology Co., Ltd.
-*Aug 2025 – Present (1 yr 4 mos) · Phnom Penh, Cambodia*
+*Aug 2025 – Present (1 yr 5 mos) · Phnom Penh, Cambodia*
 
 - Lead a team of two mid-level engineers: plan sprints, run daily stand-ups, review code and make technical decisions.
 - Meet clients to gather requirements, write technical proposals and estimate time and effort.

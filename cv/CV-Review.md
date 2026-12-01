@@ -38,7 +38,7 @@ Recruiters compare your CV with LinkedIn, your portfolio and reference checks. T
   - Software Engineer, Mar 2024 – Jul 2025
   - Junior Software Engineer, Aug 2022 – Feb 2024
   - Software Engineer Intern, May – Jul 2022
-- Total experience: **4 yrs 7 mos**. Update it every month, since it counts from May 2022.
+- Total experience: **4 yrs 8 mos**. Update it every month, since it counts from May 2022.
 - Team: **you lead two mid-level engineers**
 - Numbers: 12 services (CAS), 4 provinces, 14 modules (NIYEAY HR), 9 modules (UYFC), 11 HR functions (NIYEAY AI), 29 APIs (CRM), 32 admin screens (CQH), 25+ sections (TMS)
 - Versions: Java 22 (CAS, NIYEAY AI, Directus, CRM), Java 23 (NIYEAY HR), Spring Boot 4 (NIYEAY HR), Laravel 12 (UYFC), Laravel 10 (CQH)
@@ -84,7 +84,7 @@ Recruiters compare your CV with LinkedIn, your portfolio and reference checks. T
 - [ ] The right version for the job (Backend or Full Stack)
 - [ ] The headline matches the job title
 - [ ] The top 5 skills in the posting appear in the top half of the CV
-- [ ] "4 yrs 7 mos" is current
+- [ ] "4 yrs 8 mos" is current
 - [ ] Dates, numbers and versions match Section 2
 - [ ] No Kubernetes; "zero downtime" only for AWS
 - [ ] 2 pages, sent as PDF, file name like `Seyha-Vorn-CV-Backend.pdf`

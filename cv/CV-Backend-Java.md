@@ -14,7 +14,7 @@ Confirm before sending:
   • Jenkins — NOT claimed (you use GitHub Actions / GitLab CI). If you have used Jenkins, add it to the CI/CD line.
   • Indexes / normalization — added to the database bullets. Keep only if true for those projects.
   • Education years — 2019–2023 (from your old CV). Portfolio says 2018–2022.
-  • Update "4 yrs 7 mos" each month (May 2022 → today).
+  • Update "4 yrs 8 mos" each month (May 2022 → today).
 -->
 
 # VORN SEYHA
@@ -28,7 +28,7 @@ seyhavorn.info · linkedin.com/in/seyha-vorn · github.com/seyhavorn
 
 ## Summary
 
-Backend developer with 4 yrs 7 mos of experience building backend applications with Java and the Spring Framework (Spring Boot, Spring Cloud). I design relational databases, build REST APIs and microservices, and make them fast as data grows. I also handle the delivery side: code reviews, automated tests, CI/CD pipelines, server setup, and releases from development through testing to production. I currently lead a team of two mid-level engineers in an Agile/Scrum process.
+Backend developer with 4 yrs 8 mos of experience building backend applications with Java and the Spring Framework (Spring Boot, Spring Cloud). I design relational databases, build REST APIs and microservices, and make them fast as data grows. I also handle the delivery side: code reviews, automated tests, CI/CD pipelines, server setup, and releases from development through testing to production. I currently lead a team of two mid-level engineers in an Agile/Scrum process.
 
 ---
 
@@ -49,7 +49,7 @@ Backend developer with 4 yrs 7 mos of experience building backend applications w
 ## Work Experience
 
 ### Senior Software Engineer — BRONX Technology Co., Ltd.
-*Aug 2025 – Present (1 yr 4 mos) · Phnom Penh, Cambodia*
+*Aug 2025 – Present (1 yr 5 mos) · Phnom Penh, Cambodia*
 
 - Lead a team of two mid-level engineers in Scrum: plan sprints, run daily stand-ups, review code against our coding standards (SOLID, clean code) and make technical decisions.
 - Work with clients and other teams to understand business problems, propose technical solutions and estimate time and effort.

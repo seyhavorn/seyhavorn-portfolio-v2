@@ -7,7 +7,7 @@ Confirm before sending (these differ between your old CV and the portfolio):
   • Education years — used 2019–2023 (from your CV). Portfolio says 2018–2022.
   • Java version — used Java 22 (your earlier instruction). Your old CV says Java 21.
   • Certifications — not included (not on your CV). If you hold AWS CP / Spring Professional / Docker DCA, add a "Certifications" section; if not, remove them from the portfolio.
-  • Update "4 yrs 7 mos" each month (May 2022 → today).
+  • Update "4 yrs 8 mos" each month (May 2022 → today).
 -->
 
 # VORN SEYHA
@@ -21,7 +21,7 @@ seyhavorn.info · linkedin.com/in/seyha-vorn · github.com/seyhavorn
 
 ## Summary
 
-Backend engineer with 4 yrs 7 mos of experience building software with Java (Spring Boot) and PHP (Laravel). I have built systems for government, payments, HR and AI products. I handle the whole process: designing the database and APIs, keeping them secure, and deploying them to live servers. I currently lead a team of two mid-level engineers.
+Backend engineer with 4 yrs 8 mos of experience building software with Java (Spring Boot) and PHP (Laravel). I have built systems for government, payments, HR and AI products. I handle the whole process: designing the database and APIs, keeping them secure, and deploying them to live servers. I currently lead a team of two mid-level engineers.
 
 ---
 
@@ -43,7 +43,7 @@ Backend engineer with 4 yrs 7 mos of experience building software with Java (Spr
 ## Work Experience
 
 ### Senior Software Engineer — BRONX Technology Co., Ltd.
-*Aug 2025 – Present (1 yr 4 mos) · Phnom Penh, Cambodia*
+*Aug 2025 – Present (1 yr 5 mos) · Phnom Penh, Cambodia*
 
 - Lead a team of two mid-level engineers: plan sprints, run daily stand-ups, review code and make technical decisions.
 - Meet clients to gather requirements, write technical proposals and estimate time and effort.
