@@ -13,7 +13,7 @@ Technical questions in depth → see [Interview-Prep-Backend-Java-API.md](Interv
 **Goal of this call:** HR checks basic fit (conflict of interest, salary, notice period, availability). Keep answers **short, polite and clear**. Smile when you talk. They can hear it.
 
 Have this ready next to your phone:
-- Your CV (the Backend Java · API version)
+- Your CV ([Senior Backend Developer (Java)](VORN_Seyha_CV_Senior_Backend_Developer_Java.pdf))
 - Your **salary number** (see below)
 - Your **notice period**
 - Your calendar (to pick an interview time)
