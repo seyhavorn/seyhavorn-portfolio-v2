@@ -1,6 +1,6 @@
 # VORN SEYHA
 
-**Senior Backend Developer (Java)**
+**Senior Backend Developer**
 
 +85596 409 6066 · vornseyha4758@gmail.com · https://seyhavorn.info/
 
