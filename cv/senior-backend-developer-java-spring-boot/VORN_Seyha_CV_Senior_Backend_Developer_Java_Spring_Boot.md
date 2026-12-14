@@ -8,7 +8,7 @@
 
 ## Summary
 
-Senior Backend Developer with 4 yrs 8 mos of progressive experience (nearly 3 yrs specializing in Java & Spring Boot microservices and modular applications). Expert in Spring Boot, Spring Cloud, Spring Security, PostgreSQL performance optimization, and Redis caching, alongside production experience in PHP/Laravel, Node.js/NestJS, AI integration (Spring AI, RAG), Docker, Nginx, AWS, and CI/CD. Passionate about building scalable, high-security backend systems and mentoring engineering teams.
+Senior Backend Developer with 4 yrs 8 mos of progressive experience (nearly 3 yrs specializing in Java and the Spring Framework) building scalable microservices, modular applications, and RESTful APIs. Strong in SQL, relational database design, normalization, and performance optimization (PostgreSQL, MySQL, Redis), as well as cloud-native concepts, AWS, Docker, Git, and CI/CD pipelines. Grounded in SOLID principles, clean coding standards, and Agile/Scrum practices, with strong analytical and production troubleshooting skills across backend, AI integration (Spring AI, RAG), PHP/Laravel, and Node.js/NestJS systems.
 
 ## Work Experience
 
@@ -16,40 +16,40 @@ Senior Backend Developer with 4 yrs 8 mos of progressive experience (nearly 3 yr
 
 *Aug 2025 – Present (1yr 5mos)*
 
-- Lead a team of two mid-level engineers in Scrum: plan sprints, run daily stand-ups, review code and make technical decisions
-- Meet clients and other teams to gather requirements, write technical proposals and estimate time and effort
-- Design and build Java / Spring Boot systems, from microservices to modular apps: CAS, a government platform of 12 Spring Cloud microservices (Keycloak, RabbitMQ, PostGIS); NIYEAY HR, an HR system for many companies (14 modules); and NIYEAY AI (Spring AI)
-- Design PostgreSQL databases and keep them fast as data grows: tables split by month, indexes, query tuning and Redis / Caffeine caching
-- Plan and run releases for development, testing and production, and check system health after each release with Prometheus and Grafana
-- Set up and maintain servers: Ubuntu and Windows Server, Docker, Nginx, SSL, and AWS (EC2, S3, Elastic Beanstalk) with releases that have no downtime
-- Build and maintain CI/CD pipelines with GitHub Actions and GitLab CI that build, test and deploy automatically
-- Built the UYFC membership API (Laravel 12) with Bakong KHQR payments and member cards
-- Led the UYFC ticket engine (Laravel 12, PostgreSQL): ticket numbers that never clash, response and resolve time tracking, fast Khmer/English search and reliable Telegram alerts
+- Lead a team of two mid-level engineers in Agile/Scrum: plan sprints, run daily stand-ups, enforce SOLID principles and clean coding standards in code reviews, and guide technical decisions
+- Meet clients and cross-functional teams to gather requirements, analyze technical trade-offs, write proposals, and estimate effort
+- Architect and build Java / Spring Framework backend systems—from Microservices Architecture to modular APIs: CAS, a government platform of 12 Spring Cloud microservices (Keycloak, RabbitMQ, PostGIS); NIYEAY HR, a multi-tenant HR system (14 modules); and NIYEAY AI (Spring AI)
+- Design normalized PostgreSQL relational databases and optimize SQL performance as data scales: monthly range partitioning, indexing, query plan tuning, Liquibase migrations, and Redis / Caffeine caching
+- Plan and execute dev, staging, and production releases; troubleshoot production issues and verify post-release health using Prometheus, Grafana, and OpenTelemetry
+- Apply cloud-native concepts and manage infrastructure across AWS (EC2, S3, Elastic Beanstalk), Docker, Nginx, SSL, and Ubuntu/Windows Server with zero-downtime deployments
+- Build and maintain Git workflows and automated CI/CD pipelines (GitHub Actions, GitLab CI) for continuous build, testing, and deployment
+- Built the UYFC membership REST API (Laravel 12) with Bakong KHQR payments and member cards
+- Led the UYFC ticket engine (Laravel 12, PostgreSQL): race-free ticket numbering, SLA tracking, fast Khmer/English search, and reliable Telegram alerts
 
-**Tech:** Java 22/23 · Spring Boot · Spring AI · Spring Security · PostgreSQL · pgvector · Redis · Caffeine · Liquibase · Keycloak · Laravel · Docker · Nginx · AWS · GitHub Actions · GitLab CI · Prometheus · Grafana · JUnit
+**Tech:** Java 22/23 · Spring Framework · Spring Boot · Spring AI · Spring Security · Spring Data JPA · SQL · PostgreSQL · pgvector · Redis · Caffeine · Liquibase · Keycloak · Laravel · Docker · Nginx · AWS · Git · GitHub Actions · GitLab CI · Prometheus · Grafana · JUnit
 
 ### Software Engineer — BRONX Technology Co., Ltd.
 
 *Mar 2024 – Jul 2025 (1yr 5mos)*
 
-- Delivered CAS, a government platform of 12 Spring Boot microservices (Spring Cloud, Keycloak, PostGIS), and set up its Ubuntu servers from scratch
-- Designed the database and built a CRM backend: six business areas, 29 APIs, two cache layers and full-text search
-- Built Directus CMS Factory: one API call creates a new client website (database, container, web address and SSL) and undoes everything if a step fails
-- Built an SMS gateway (Spring WebFlux, RabbitMQ) that switches between SMS providers and handles one-time passwords
-- Wrote unit and integration tests with JUnit and MockMvc, and maintained Docker-based releases on AWS
-- Applied SOLID principles and clean code to keep the code easy to read and change
+- Delivered CAS, a government platform of 12 Spring Boot microservices (Spring Cloud Gateway, Eureka, Resilience4j, Keycloak, PostGIS), applying cloud-native patterns and provisioning Ubuntu/Docker servers from scratch
+- Designed a normalized relational database and built an enterprise CRM backend: six business domains, 29 REST APIs, two-tier caching (Caffeine + Redis), and full-text search
+- Built Directus CMS Factory: a single REST API call provisions an isolated client website (database, Flyway migrations, Docker container, subdomain, and SSL) with automatic rollback on failure
+- Built a multi-tenant SMS gateway (Spring WebFlux, RabbitMQ) using Strategy/Command patterns to switch cleanly between SMS providers and manage OTP lifecycles
+- Wrote unit and integration tests with JUnit and MockMvc, troubleshooted production defects, and maintained containerized Docker releases on AWS
+- Applied SOLID principles, clean coding standards, and software development best practices to keep services maintainable and easy to evolve
 
-**Tech:** Java 22 · Spring Boot · Spring Cloud · Spring WebFlux · Keycloak · PostgreSQL · PostGIS · Redis · RabbitMQ · Flyway · Liquibase · Docker · Nginx · AWS · JUnit · MockMvc
+**Tech:** Java 22 · Spring Boot · Spring Cloud · Spring WebFlux · Keycloak · SQL · PostgreSQL · PostGIS · Redis · RabbitMQ · Flyway · Liquibase · Docker · Nginx · AWS · Git · JUnit · MockMvc
 
 ### Junior Software Engineer — BRONX Technology Co., Ltd.
 
 *Aug 2022 – Feb 2024 (1yr 7mos)*
 
-- Built backend features and REST APIs in Laravel (PHP) and NestJS (Node.js) for web and mobile apps
-- Designed PostgreSQL databases and made slow queries faster for membership, member-card and reporting systems (UYFC, Visakha FC)
-- Built the Laravel backend of CQH, an English/Khmer crop-protection app with 32 admin screens and user roles
-- Built Angular admin screens that use these APIs
-- Took part in Agile sprints, daily stand-ups and code reviews
+- Built backend features and RESTful APIs in Laravel (PHP) and NestJS (Node.js) for web and mobile applications
+- Designed normalized PostgreSQL relational schemas and optimized slow SQL queries for membership, member-card, and reporting systems (UYFC, Visakha FC)
+- Built the Laravel backend of CQH, an English/Khmer crop-protection app with 32 admin screens and role-based access control
+- Built Angular admin screens consuming backend APIs and debugged end-to-end integration issues
+- Collaborated in Agile/Scrum sprints, daily stand-ups, Git workflows, and peer code reviews
 
 **Tech:** Laravel · PHP · NestJS · REST API · PostgreSQL · MySQL · Angular · TypeScript · Git
 
@@ -146,28 +146,28 @@ Senior Backend Developer with 4 yrs 8 mos of progressive experience (nearly 3 yr
 
 ## Skills
 
-- Java & Spring Boot Development
-- Microservices & REST APIs
-- Database Design & SQL Tuning
-- CI/CD & Release Management
-- DevOps, Cloud & Server Setup
-- Code Review & Unit Testing
-- SOLID & Clean Code
-- Agile / Scrum
-- Team Leadership
-- Communication
+- Java & Spring Framework (Spring Boot, Spring Cloud, Spring Security, Spring Data JPA)
+- Microservices Architecture & RESTful API Development
+- SQL, Relational Database Design, Normalization & Performance Optimization
+- Cloud Technologies (AWS) & Cloud-Native Application Concepts
+- SOLID Principles, Clean Coding Standards & Software Best Practices
+- Problem-Solving, Analytical Thinking & Production Troubleshooting
+- Agile / Scrum Methodologies & Sprint Leadership
+- DevOps Practices, Git, CI/CD Pipelines & Release Management
+- Automated Testing (JUnit, MockMvc) & Code Review
+- Technical Leadership & Cross-Team Communication
 
 ## Tech Stacks
 
-- Java · Spring Boot · Spring Cloud
-- Spring Security · Spring Data JPA
+- Java · Spring Framework · Spring Boot · Spring Cloud
+- Spring Security · Spring Data JPA · Spring WebFlux
 - Spring AI · RAG · pgvector
-- PostgreSQL · MySQL · Redis
-- Liquibase · Flyway · RabbitMQ
-- JUnit · MockMvc
-- Docker · Nginx · AWS
+- SQL · PostgreSQL · MySQL · Redis · Caffeine
+- Liquibase · Flyway · RabbitMQ · Keycloak
+- JUnit · MockMvc · Resilience4j
+- Docker · Nginx · AWS (EC2, S3, Elastic Beanstalk)
 - Git · GitHub Actions · GitLab CI
-- Prometheus · Grafana
+- Prometheus · Grafana · OpenTelemetry
 - Ubuntu Server · Windows Server
 - PHP · Laravel · NestJS
 - Vue · Angular · TypeScript
