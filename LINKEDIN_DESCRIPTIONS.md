@@ -123,30 +123,54 @@ Tech: Laravel · PHP · PostgreSQL · JavaScript · jQuery · Bootstrap · HTML 
 ```text
 Government weather forecasting, multi-hazard early warning, and crop advisory platform serving 4 provinces (live at cas.appchamka.com). Built with 12 Spring Boot microservices (Spring Cloud, Keycloak SSO, PostgreSQL + PostGIS, Redis, Caffeine, RabbitMQ), a bilingual Vue 3 portal, and deployed from scratch on Ubuntu servers with Docker, Nginx, OpenTelemetry, Prometheus, and Grafana.
 ```
+**Skills to add on LinkedIn:**
+```text
+Java · Spring Boot · Spring Cloud · Microservices · PostgreSQL · PostGIS · Redis · RabbitMQ · Keycloak · Vue.js · Docker · Nginx · Linux · Prometheus · Grafana
+```
 
 ### NIYEAY HR (Klocknow) — Multi-Tenant SaaS HRMS
 ```text
 Multi-company HR platform architected as a 14-module Spring Boot 4 modular monolith (Java 23, Spring Security, PostgreSQL 17, Liquibase). Features automated monthly table partitioning for attendance/timesheets, Redis-to-Caffeine fallback caching, RS512 JWT with refresh-token rotation/revocation, dual audit trails, and plan-based feature toggles.
+```
+**Skills to add on LinkedIn:**
+```text
+Java · Spring Boot · Spring Security · REST APIs · PostgreSQL · Database Optimization · Redis · Liquibase · Vue.js · Docker · Amazon Web Services (AWS) · System Design
 ```
 
 ### NIYEAY AI — Multi-Tenant RAG & Agentic AI Assistant
 ```text
 Company knowledge and HR AI assistant built with Java 22, Spring Boot 3.4, Spring AI, PostgreSQL + pgvector, Keycloak, Google Gemini, Resilience4j, AWS S3, and Vue 3. Enforces company/role/division/department filtering inside every pgvector HNSW search, ingests PDF/Word/Excel with SHA-256 deduplication, and connects 11 agent tools with human-in-the-loop confirmation across web and Telegram.
 ```
+**Skills to add on LinkedIn:**
+```text
+Java · Spring Boot · Spring AI · Retrieval-Augmented Generation (RAG) · Artificial Intelligence (AI) · PostgreSQL · Keycloak · Vue.js · TypeScript · Docker · Amazon Web Services (AWS)
+```
 
 ### UYFC Membership, Bakong KHQR & Support Ticket Platform
 ```text
 Nationwide membership, payments, and support ticketing system built with Laravel 12, PHP 8.4, Laravel Passport, PostgreSQL, Redis, AWS Elastic Beanstalk, Vue 3, and Angular. Includes Bakong KHQR payments, virtual/physical member cards, rate-limited partner OAuth2 APIs, TLS DB read/write separation, collision-free ticket sequences, Khmer/English trigram search, and outbox-pattern Telegram alerts.
+```
+**Skills to add on LinkedIn:**
+```text
+PHP · Laravel · PostgreSQL · Redis · REST APIs · OAuth2 · Vue.js · Angular · TypeScript · Amazon Web Services (AWS) · Nginx
 ```
 
 ### SERC Legal Library System
 ```text
 Digital legal library for the Securities and Exchange Regulator of Cambodia (PHP 8.4, Laravel 13, MySQL 8, Vue 3, Docker Compose, Nginx). Includes a 6-module API, bilingual admin console and public portal, versioned legal documents, short-lived signed URLs for private PDFs, email OTP login, RBAC, audit logs, and Firebase push notifications.
 ```
+**Skills to add on LinkedIn:**
+```text
+PHP · Laravel · MySQL · REST APIs · Vue.js · TypeScript · Tailwind CSS · Docker · Nginx · Linux · Firebase
+```
 
 ### Directus CMS Factory
 ```text
 Automated multi-tenant CMS provisioning control plane (Java 22, Spring Boot 3.5, PostgreSQL 17, Flyway, Docker, Nginx, Directus 11, AWS EC2, Let's Encrypt). Provisions database, migrations, container, subdomain, and SSL in a single API call with automatic rollback, one-step cloning, scheduled health sync, and automated backups.
+```
+**Skills to add on LinkedIn:**
+```text
+Java · Spring Boot · Spring Security · PostgreSQL · Flyway · Docker · Nginx · Vue.js · TypeScript · Amazon Web Services (AWS) · DevOps · System Design
 ```
 
 ---
