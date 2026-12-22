@@ -496,7 +496,7 @@ FROM tickets WHERE company_id = :companyId;
 
 ### UYFC membership API: payments
 
-- **Bakong KHQR flow:** create the order (PENDING) → generate a KHQR code → the user pays in their bank app → **verify payment status** (callback/polling with the Bakong API) → mark it PAID → issue the member card.
+- **Bakong KHQR flow (what the code really does):** the member card is a **Bongloy** (payment provider) account. UYFC calls Bongloy's API to **generate, verify and decode KHQR**, top up the wallet from Bakong, and transfer between members. Bongloy sends **RSA-encrypted webhooks** for incoming and outgoing Bakong transfers; we store them, decrypt, map, and push a notification. Full KHQR Q&A: [ADS_CAS_INTERVIEW_QA.md](../projects/ADS_CAS_INTERVIEW_QA.md) section 18.
 - **Likely questions:**
   - *What if the callback comes twice?* **Idempotent** handling: check the current status / transaction hash before processing.
   - *What if the user pays but our server is down?* Reconcile later with a scheduled job that checks pending payments.

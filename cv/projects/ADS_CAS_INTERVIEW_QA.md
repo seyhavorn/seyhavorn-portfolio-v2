@@ -816,7 +816,7 @@ WHERE id = :id AND status = 'PENDING' AND amount = :amount;
 4. **Respond `200` quickly**; do heavy work (issue member card, send receipt) **asynchronously** via the outbox → RabbitMQ.
 5. **Don't depend only on webhooks:** a **polling / reconciliation job** checks payments stuck in `PENDING` (webhooks can be delayed or lost).
 
-**My example (UYFC):** create an order (`PENDING`) → generate a KHQR → the user pays in their bank app → we **verify the payment status with Bakong** → mark it `PAID` **once** → issue the member card.
+**My example (UYFC):** the member card is a **Bongloy** account. Through Bongloy's API we generate a KHQR for the member's account; when money moves, Bongloy sends an **encrypted webhook** (`BAKONG_INCOMMING` / `BAKONG_OUTGOING`). We **store it first**, decrypt it with our private key, map it, and send a push notification to the member. Details in section 18.
 
 ### 6. Scaling to high traffic
 
@@ -900,3 +900,229 @@ Payment success/failure rate, provider latency and timeouts, circuit breaker sta
 ### One-line summary to finish with
 
 > "**Idempotency key** so it charges once, **atomic update or row lock** so balances never go wrong, **append-only ledger + state machine** so every cent is explainable, **no bank calls inside DB transactions**, **verified idempotent webhooks + outbox + reconciliation** for failures, and **stateless scaling with rate limits and circuit breakers** for high traffic."
+
+---
+
+## 18. Bakong KHQR: research + your UYFC experience
+
+> Facts below come from NBC's official KHQR / Bakong documents and well-known SDKs (sources at the end). Where something is **not confirmed**, it is marked ⚠️. Say "I'd check the current NBC document" rather than guessing numbers.
+
+### What you actually built (UYFC): know this cold
+
+UYFC's member card is an account at **Bongloy** (a payment provider connected to Bakong). The Laravel API calls Bongloy, not the Bakong Open API directly:
+
+| UYFC endpoint | Bongloy API | What it does |
+|---|---|---|
+| `khqr-generate` | `/app/bakongGenIndividualKHQR` | Generate an **individual KHQR** for the member's card account (account ID, name, amount, currency) |
+| `khqr-verify` / `khqr-decode` | `/app/bakongVerifyKHQR`, `/app/bakongDecodeKHQR` | Check a scanned QR is valid (CRC/format) and read its fields (receiver, amount, currency) before paying |
+| `check-bakong-account`, `list-bakong-bank`, `check-bakong-other-bank` | `/app/bakongQueryBakongAccount`, `/app/bakongQueryBankList`, `/app/bakongQueryOtherBankAccount` | Look up a Bakong account / bank list / account at another bank, so the user sees the receiver name before sending |
+| `bakong-topup-wallet` | `/app/bakongTopUpWallet` | Top up the card wallet from Bakong |
+| `bakong-member-transfer` | `/app/bakongMemberTransfer` | Send money to a Bakong account |
+| `webhook` | (called by Bongloy) | Notifications: `BAKONG_INCOMMING`, `BAKONG_OUTGOING`, top-up, payment, withdrawal… |
+
+**Webhook flow (from the code):**
+1. Bongloy calls our `webhook` endpoint; we **save the raw message first** (`WebHook` table), so nothing is lost if processing fails.
+2. Each field arrives **RSA-encrypted**; we decrypt with **our private key** (OpenSSL).
+3. Map by type → find the member's card → build the message (amount, sender or receiver, bank) → **push notification** (OneSignal).
+4. Amounts arrive in **minor units** (we divide by 100); currency is an **ISO 4217 number**: **116 = KHR**, **840 = USD**.
+
+**30-second answer:**
+> "In UYFC the member card is a Bongloy account linked to Bakong. I integrated Bongloy's API to generate, verify and decode KHQR codes, top up the wallet from Bakong, and transfer to other Bakong accounts. Bongloy pushes RSA-encrypted webhooks for incoming and outgoing transfers; we store each webhook first, decrypt it, match it to the member's card and send a push notification. Amounts come in minor units with ISO currency codes, 116 for riel and 840 for dollars."
+
+---
+
+### KHQR basics
+
+- **Bakong:** the **National Bank of Cambodia's (NBC)** real-time payment system connecting banks and payment institutions. Money moves instantly between different banks and wallets, in **KHR and USD**.
+- **KHQR:** Cambodia's **national QR payment standard**, built on **EMVCo Merchant-Presented Mode (MPM)**, the same international base as Thai QR, VietQR and DuitNow. **One QR can be scanned by any bank app** in the Bakong network.
+- **Cross-border:** Cambodian banks advertise KHQR payments in neighbouring countries (e.g. Malaysia's DuitNow, Laos, Vietnam), and Thailand accepts Cambodian tourists' QR payments. ⚠️ Partners and dates change; check NBC announcements.
+
+### Static vs dynamic KHQR
+
+| | **Static** | **Dynamic** |
+|---|---|---|
+| Amount | None, the payer types it | **Fixed** in the QR (amount > 0) |
+| Reuse | Same QR for everyone (sticker at a shop) | **One QR per order / payment** |
+| Expiration | No | **Required** (timestamp in **milliseconds**); the SDK errors if it's missing (code 45) or expired (code 46) |
+| Check status by MD5 (Open API) | ❌ Not supported | ✅ `check_transaction_by_md5` |
+| Use for | Small shops, donations | **E-commerce, online checkout, bills, memberships** |
+
+**Online systems should use dynamic KHQR:** exact amount, an expiry, and an automatic status check per order.
+
+### Individual vs merchant KHQR
+
+- **Individual** (tag **29**): pays to a person's or solo merchant's **Bakong account ID**, like `name@bank`. UYFC generates **individual** KHQR for each member's card account.
+- **Merchant** (tag **30**): a registered merchant with a merchant ID and acquiring bank.
+
+### What's inside a KHQR string (EMVCo TLV)
+
+Every field is **Tag (2 digits) + Length (2 digits) + Value**. For example, `000201` means tag `00`, length `02`, value `01`.
+
+| Tag | Meaning |
+|---|---|
+| `00` | Payload format indicator (`01`) |
+| `01` | Point of initiation: `11` = static, `12` = dynamic |
+| `29` / `30` | Account information: individual / merchant (Bakong account ID, bank…) |
+| `52` | Merchant category code |
+| `53` | Currency: `116` KHR, `840` USD |
+| `54` | Amount (dynamic QR) |
+| `58` | Country code `KH` |
+| `59` / `60` | Merchant name / city |
+| `62` | Additional data: bill number, mobile number, store label, terminal… |
+| `99` | KHQR timestamps (creation / **expiration** for dynamic QR) |
+| `63` | **CRC**: always last; a 4-hex-digit checksum of everything before it |
+
+**CRC is not security.** It only detects a damaged or wrongly typed QR. Anyone who changes the QR can **recompute the CRC**, so the real security is **checking the payment on the server** (receiver account, amount, currency).
+
+---
+
+### Two ways to integrate KHQR
+
+**1. Directly with the Bakong Open API (NBC)**
+1. Generate a dynamic KHQR with the **KHQR SDK** (Java, JS, PHP, Go, Dart ports exist). The SDK returns the **QR string** and its **MD5 hash**.
+2. Save `md5` with the order (**unique index**) and show the QR (or a **deeplink** on mobile).
+3. **Poll** `POST /v1/check_transaction_by_md5` with `Authorization: Bearer <token>`. There is also **`check_transaction_by_md5_list`** to check many at once (added in API v1.0.5). ⚠️ The maximum list size isn't confirmed.
+4. When it's found, **compare amount, currency and receiver account** with the order → mark `PAID` once.
+- **Token:** obtained by registering on the Bakong site; it **expires every 90 days**. NBC emails a reminder **3 days before**; renew via the website or the `renew_token` API.
+- ⚠️ Developers report **HTTP 403 when calling from servers outside Cambodia** (third-party claim, not official). Test from your real hosting region, or host the checker in Cambodia.
+- ⚠️ Documents mention both `api-bakong.nbc.gov.kh` and `api-bakong.nbc.org.kh`; confirm the current production URL from NBC.
+
+**2. Through a bank / payment provider** (Bongloy, ABA PayWay, ACLEDA, Wing…): the provider generates the QR and sends **webhooks / callbacks**; you integrate one provider API. **This is what UYFC does.**
+
+| | Direct Bakong Open API | Through a provider |
+|---|---|---|
+| Status | **Poll** by MD5 | **Webhook** (+ polling fallback) |
+| Setup | NBC token, KHQR SDK | Contract with the provider, its API keys |
+| Extra features | QR + status | Cards, wallets, refunds, settlement reports |
+
+---
+
+### ⭐ Q1. "Explain how a KHQR payment works, end to end."
+
+```text
+ Customer            Our frontend          Our backend                   Bakong / Provider
+    │  click "Pay"        │                     │                                │
+    │────────────────────►│  POST /payments     │                                │
+    │                     │  (Idempotency-Key)  │                                │
+    │                     │────────────────────►│ create payment PENDING         │
+    │                     │                     │ generate dynamic KHQR          │
+    │                     │                     │ (amount, currency, bill no.,   │
+    │                     │                     │  expiry) → save qr + md5       │
+    │                     │◄────────────────────│ return QR + paymentId          │
+    │  scan QR in any     │                     │                                │
+    │  bank app & pay ───────────────────────────────────────────────────────────►│
+    │                     │  GET /payments/{id} │  poll by md5  ─────────────────►│
+    │                     │  (poll / SSE)       │  or webhook   ◄─────────────────│
+    │                     │                     │ verify amount, currency,       │
+    │                     │                     │ receiver → PAID (once)         │
+    │                     │                     │ outbox → issue card, receipt   │
+    │                     │◄────────────────────│ status = PAID                  │
+    │◄── "Payment success"│                     │                                │
+```
+
+Key points: the **amount comes from the server**, the frontend **never calls Bakong** (the token is a secret), and the backend **decides "paid"**, never the client.
+
+### ⭐ Q2. How do you know the customer has paid?
+
+- **Provider (UYFC):** the provider's **webhook** tells us. We still keep a **polling / reconciliation job** for missing webhooks.
+- **Bakong Open API:** there's no merchant webhook in the Open API docs, so we **poll by MD5** until it's paid or the QR expires.
+- In both cases: check **amount + currency + receiver account** match the order, and update with `WHERE status = 'PENDING'` so it's processed **once**.
+
+### ⭐ Q3. Thousands of QR codes are waiting for payment. How do you poll efficiently?
+
+- The **frontend polls our API** (or we push with SSE/WebSocket); **only the backend polls Bakong**.
+- A **scheduled worker** checks **only non-expired PENDING** payments, in **batches** (`check_transaction_by_md5_list`).
+- **Backoff:** check often in the first minutes (every few seconds), less often later; **stop at expiry**.
+- Several workers can run safely if each one **claims rows** with `SKIP LOCKED` in a **short** transaction and calls Bakong **outside** the transaction:
+
+```sql
+-- claim a batch: other workers skip these rows
+UPDATE payments SET next_check_at = now() + interval '10 seconds'
+WHERE id IN (
+    SELECT id FROM payments
+    WHERE status = 'PENDING' AND expires_at > now() AND next_check_at <= now()
+    ORDER BY next_check_at
+    LIMIT 50
+    FOR UPDATE SKIP LOCKED)
+RETURNING id, md5, amount, currency;
+
+-- after Bakong says it's paid (separate short transaction)
+UPDATE payments SET status = 'PAID', bakong_hash = :hash, paid_at = now()
+WHERE id = :id AND status = 'PENDING';
+
+-- expiry job (with a small grace period for late confirmations)
+UPDATE payments SET status = 'EXPIRED'
+WHERE status = 'PENDING' AND expires_at < now() - interval '2 minutes';
+```
+
+```java
+// Calling the Bakong Open API (Spring RestClient); field names per NBC's Open API document
+BakongCheckResponse res = bakongClient.post()
+        .uri("/v1/check_transaction_by_md5")
+        .header(HttpHeaders.AUTHORIZATION, "Bearer " + bakongToken)
+        .body(Map.of("md5", payment.md5()))
+        .retrieve()
+        .body(BakongCheckResponse.class);
+
+if (res.responseCode() == 0 && res.data() != null) {
+    // compare res.data().amount(), currency(), toAccountId() with our payment before marking PAID
+}
+```
+
+- Add a **timeout, retry with backoff and a circuit breaker** (Resilience4j) around the Bakong call, and respect its rate limits.
+
+### Q4. What is the MD5 for? Isn't MD5 insecure?
+
+MD5 here is just an **ID for the QR string**: the SDK hashes the QR and Bakong lets you look up the transaction by it. It is **not** used for security (passwords, signatures), so MD5's weaknesses don't matter for this. Put a **unique index** on it in the DB.
+
+### ⭐ Q5. Tricky cases: what do you do when…
+
+| Case | Handling |
+|---|---|
+| **Customer pays, then closes the app** | The backend still detects it (webhook / polling) → PAID → receipt; the user sees it next time they open the app |
+| **Payment confirmed just after we marked EXPIRED** | Keep a grace period; if money still arrives → record it as `PAID_LATE` → fulfil the order or **refund**, never ignore money |
+| **User generates a new QR for the same order and pays both** | Accept any QR linked to the order; the second payment is a **duplicate** → flag it and refund |
+| **Webhook arrives twice** | Idempotent: unique transaction hash + `WHERE status = 'PENDING'` |
+| **Amount or currency doesn't match** | Don't mark PAID; flag for manual review |
+| **Bakong / provider API is down** | Circuit breaker; payments stay PENDING; the poller catches up later; show "checking payment…" |
+| **Static QR (customer types the amount)** | Under- or over-payment is possible → match by bill number / reference and amount; handle the difference |
+
+### ⭐ Q6. How do refunds work with KHQR?
+
+KHQR is a **push payment**: the customer sends money; we **can't pull it back**. A refund is a **new transfer back** to the customer's account (through the bank or provider transfer API; UYFC has `bakong-member-transfer`) plus a **reverse ledger entry**. Check `total refunded ≤ paid amount` with a row lock to stop double refunds.
+
+### ⭐ Q7. How do you secure a KHQR integration?
+
+- Keep the **Bakong token / provider keys** on the server only, in a secrets manager or environment variables, never in the frontend or the mobile app.
+- **Never trust the client** saying "I paid"; only the server's check or a verified webhook counts.
+- **Check the receiver account** in the payment result is **ours**. Stops tricks like a fake static QR sticker over the real one.
+- **Webhooks:** HTTPS, verify a **signature** or shared secret, **allow-list provider IPs**, idempotent processing.
+  - Know the difference: UYFC's webhook data is **encrypted** with our public key (only we can read it), which gives **confidentiality**. **Proving the sender** needs a **signature** from the provider or an IP allow-list / secret. Good "what would you improve" point.
+- Amount from the **server-side order**; `BigDecimal` / `NUMERIC`; mask account numbers in logs; audit log of status changes.
+
+### Q8. How do you handle the Bakong token expiring every 90 days?
+
+Automate renewal (`renew_token`) or at least **alert well before expiry** (NBC also emails 3 days before). Store the token as a secret so it can be **changed without a redeploy**, and run a **health check** that calls a cheap Bakong endpoint so a 401 is noticed before customers are affected.
+
+### Q9. Amounts and currencies?
+
+- Two currencies: **KHR (116)** and **USD (840)**. Keep currency **on every amount**; never add KHR and USD together.
+- Store as **integer minor units** or `NUMERIC`; **never `double`**. UYFC's webhooks send minor units (÷ 100).
+- KHR is in practice used **without decimals**; USD has **2 decimals**. Validate per currency.
+
+### Q10. How do you reconcile at the end of the day?
+
+Compare our `PAID` payments with the **bank / provider settlement report**: transaction hash, amount, currency, time. Investigate any payment we have that they don't (or the reverse); fix with **adjustment ledger entries**, never by editing data.
+
+### One-line summary to finish with
+
+> "**Dynamic KHQR per order with an expiry**, save the **MD5 / reference**, **poll or receive verified webhooks**, check **amount, currency and receiver** on the server, mark **PAID once**, handle **late, duplicate and refund** cases, and **reconcile daily**."
+
+### Sources
+
+- NBC: [KHQR Guideline](https://bakong.nbc.gov.kh/download/KHQR%20Guideline.pdf) · [KHQR Content Guideline v1.3](https://bakong.nbc.gov.kh/download/KHQR/integration/KHQR%20Content%20Guideline%20v.1.3.pdf) · [KHQR SDK Document v2.9](https://bakong.nbc.gov.kh/download/KHQR/integration/KHQR%20SDK%20Document.pdf)
+- NBC: [Bakong Open API Document](https://bakong.nbc.gov.kh/download/KHQR/integration/Bakong%20Open%20API%20Document.pdf) · [Open API online docs](https://api-bakong.nbc.gov.kh/document) · [QR Payment Integration guide](https://bakong.nbc.gov.kh/download/QR%20Payment%20Integration.pdf)
+- SDKs: [bakong-khqr (npm)](https://www.npmjs.com/package/bakong-khqr?activeTab=readme) · [bakong-khqr-php](https://github.com/fidele007/bakong-khqr-php) · [go-khqr](https://pkg.go.dev/github.com/ishinvin/go-khqr)
+- EMVCo base spec: [Merchant-Presented QR Specification v1.1](https://mvallim.github.io/emv-qrcode/docs/EMVCo-Merchant-Presented-QR-Specification-v1.1.pdf)
+- 403 outside Cambodia (third-party claim): [Bakong Relay](https://www.bakongrelay.com/)
+- Cross-border: [PPCBank](https://www.ppcbank.com.kh/?p=81712) · [Bank of Thailand: cross-border QR](https://www.bot.or.th/en/financial-innovation/digital-finance/digital-payment/cross-border-payment.html)
